@@ -41,7 +41,8 @@
   --rule-strong: 1px solid var(--ink);
 
   /* Size */
-  --page-width: 66rem;
+  --page-width: 66rem;       /* width of the page content */
+  --header-width: 100%;      /* width of the top bar. 100% = logo far left, links far right */
   --space: 1.25rem;          /* gap at the left and right edges of the page */
   --page-top: 2.5rem;        /* space between the header and the page content */
   --page-bottom: 3rem;       /* space between the page content and the footer */
@@ -166,12 +167,17 @@ input {
 
 /* Layout: where things sit on the page. */
 
-.site-header__inner,
 .page,
 .site-footer__inner {
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 var(--space);
+}
+
+.site-header__inner {
+  max-width: var(--header-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 /* Header */
