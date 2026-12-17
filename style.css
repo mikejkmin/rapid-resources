@@ -42,7 +42,7 @@
 
   /* Size */
   --page-width: 66rem;       /* width of the page content */
-  --header-width: 100%;      /* width of the top bar. 100% = logo far left, links far right */
+  --header-width: 78rem;     /* width of the top bar. 66rem lines up with the content, 100% reaches the screen edges */
   --space: 1.25rem;          /* gap at the left and right edges of the page */
   --page-top: 2.5rem;        /* space between the header and the page content */
   --page-bottom: 3rem;       /* space between the page content and the footer */
