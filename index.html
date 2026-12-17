@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapid Resources</title>
+  <meta name="description" content="Resources, student guides and practice questions for every condition in the UBC PharmD program.">
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#/">
+        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="45" />
+          <text x="50" y="62" text-anchor="middle">Rx</text>
+        </svg>
+        <span class="brand__name">Rapid Resources</span>
+      </a>
+
+      <div class="search search--header">
+        <input type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <div class="search__results" hidden></div>
+      </div>
+
+      <nav class="site-nav" aria-label="Main">
+        <a href="#/clinical-resources" data-nav="clinical">Clinical resources</a>
+        <a href="#/about" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page"></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>Made by UBC pharmacy students. Supplements lectures.</span>
+      <span>
+        <a href="#/clinical-resources">Clinical resources</a>
+        <a href="#/about">About</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Content. Edit these to change what the site says. -->
+  <script src="content-site.js"></script>
+  <script src="content-systems.js"></script>
+  <script src="content-pages.js"></script>
+  <script src="content-clinical-resources.js"></script>
+
+  <!-- How the site works. -->
+  <script src="helpers.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

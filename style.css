@@ -1,0 +1,1049 @@
+/* Rapid Resources styles
+   1. Tokens: every colour, font and size (change these first)
+   2. Base: plain HTML elements
+   3. Layout: where things sit on the page
+   4. Components: search, browser, rows, viewer, quiz */
+
+
+/* ==========================================================
+   TOKENS
+   ========================================================== */
+
+/*
+  Design tokens.
+  Every colour, font and size the site uses is set here once.
+*/
+
+:root {
+  /* Brand, from the original Rapid Resources logo */
+  --navy: #0c2160;
+  --peach: #e4a595;
+  --signal: #dc8a72;        /* a stronger peach for small dots and marks */
+
+  /* Surfaces, in the spirit of a Braun radio: warm greys */
+  --background: #ecebe7;
+  --panel: #f7f6f3;
+  --pressed: #e2e0da;
+  --line: #d4d1ca;
+
+  /* Text */
+  --ink: #202020;
+  --ink-soft: #75726c;
+  --on-navy: #ffffff;
+
+  /* Type */
+  /* The system font: San Francisco on Apple devices, Segoe on Windows. */
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+  /* Shape. Corners only on things you press. No shadows. */
+  --radius: 6px;
+  --rule: 1px solid var(--line);
+  --rule-strong: 1px solid var(--ink);
+
+  /* Size */
+  --page-width: 66rem;
+  --space: 1.25rem;          /* gap at the left and right edges of the page */
+  --page-top: 2.5rem;        /* space between the header and the page content */
+  --page-bottom: 3rem;       /* space between the page content and the footer */
+
+  /* Sub-topics in the browser, e.g. Crohn's Disease under Inflammatory Bowel Disease */
+  --topic-line-offset: 0.6rem;   /* how far the thin guide line sits from the left edge */
+  --topic-text-gap: 0.75rem;     /* space between the guide line and the sub-topic name */
+}
+
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+
+/* Base: plain HTML elements. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The page is a column: header, content, footer.
+   The content stretches to fill the screen, so the footer always sits
+   at the very bottom, and the page only scrolls when the content needs it. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+/* Small uppercase text for tags and section names */
+.tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+
+/* ==========================================================
+   LAYOUT
+   ========================================================== */
+
+/* Layout: where things sit on the page. */
+
+.site-header__inner,
+.page,
+.site-footer__inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--space);
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(236, 235, 231, 0.88);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 3.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.search--header {
+  margin-left: auto;
+  width: 13rem;
+}
+
+/* The big search on the home page replaces the header one there. */
+body[data-page="home"] .search--header {
+  visibility: hidden;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.site-nav a:hover,
+.site-nav a.is-current {
+  color: var(--ink);
+}
+
+/* Page */
+
+.page {
+  padding-top: var(--page-top);
+  padding-bottom: var(--page-bottom);
+}
+
+.page-head {
+  margin-bottom: 2rem;
+}
+
+.page-head p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+/* Home */
+
+.home-top {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.home-top h1 {
+  font-size: 2.25rem;
+}
+
+.home-top p {
+  margin: 0.4rem 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+.browse-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* Condition page */
+
+.condition-head {
+  margin-bottom: 1.75rem;
+}
+
+.condition-head h1 {
+  margin-top: 0.75rem;
+}
+
+.condition-head .summary {
+  max-width: 38rem;
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.tab-bar {
+  margin-bottom: 1.5rem;
+}
+
+.related {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.related a {
+  color: var(--ink);
+}
+
+.related a + a::before {
+  content: " · ";
+  color: var(--ink-soft);
+}
+
+/* Footer */
+
+/* Dark footer, like the base of a Braun unit (or Aesop's footer). */
+.site-footer {
+  flex-shrink: 0;
+  background: #2b2a27;
+  font-size: 0.8125rem;
+  color: #a9a59d;
+}
+
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.site-footer a {
+  margin-left: 1rem;
+  color: #e6e3dc;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+/* Small screens */
+
+@media (max-width: 760px) {
+  /* On phones the header keeps the seal, a smaller search and the links. */
+  .brand__name {
+    display: none;
+  }
+
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .search--header {
+    flex: 1;
+    width: auto;
+  }
+
+  .site-nav {
+    gap: 0.9rem;
+    font-size: 0.8125rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+  }
+
+  .site-footer a {
+    margin: 0 1rem 0 0;
+  }
+}
+
+
+/* ==========================================================
+   COMPONENTS
+   ========================================================== */
+
+/* Components: pieces that repeat across pages.
+   Rule of thumb: no floating boxes. Things sit on the page,
+   separated by thin lines. Only buttons get rounded corners. */
+
+/* ---------- Seal (the Rx logo) ---------- */
+
+.seal {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.seal circle {
+  fill: var(--peach);
+  stroke: var(--navy);
+  stroke-width: 7;
+}
+
+.seal text {
+  fill: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+/* ---------- Search ---------- */
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  height: 2rem;
+  padding: 0 0.75rem 0 2rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--pressed) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2375726c'%3E%3Cpath d='M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z'/%3E%3C/svg%3E") no-repeat 0.6rem center / 0.95rem;
+  outline: none;
+  font-size: 0.875rem;
+}
+
+.search input:focus {
+  background-color: var(--panel);
+  box-shadow: 0 0 0 1px var(--navy);
+}
+
+.search--big input {
+  height: 3rem;
+  padding-left: 2.75rem;
+  background-color: var(--panel);
+  background-position: 1rem center;
+  background-size: 1.1rem;
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 1.0625rem;
+}
+
+.search__results {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  min-width: 17rem;
+  max-height: 22rem;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  text-align: left;
+  z-index: 20;
+}
+
+.search__results a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-bottom: var(--rule);
+}
+
+.search__results a:last-child {
+  border-bottom: 0;
+}
+
+.search__results a:hover,
+.search__results a.is-selected {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.search__results small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.search__empty {
+  padding: 0.6rem 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Segmented control (Year 1 / Year 2 / ..., tabs) ---------- */
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--pressed);
+  border-radius: 9px;
+}
+
+.segmented button {
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.segmented button:hover {
+  color: var(--ink);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* ---------- Browser: systems on the left, conditions on the right ---------- */
+
+/* A white sheet with square corners, like a spec sheet. No shadow. */
+.browser,
+.az {
+  background: var(--panel);
+  border: var(--rule);
+  border-top: var(--rule-strong);
+}
+
+.browser {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+}
+
+.browser__groups {
+  padding: 0.5rem 1.25rem 1.25rem;
+  border-right: var(--rule);
+}
+
+/* No padding at the bottom, so the last row's line is the sheet's own edge. */
+.browser__items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  padding: 0.35rem 1.5rem 0;
+}
+
+.browser__column .item-link:last-child {
+  border-bottom: 0;
+}
+
+.browser__heading {
+  padding: 0.9rem 0 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* A system in the left column. The peach dot is the "on" light. */
+.group-button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0;
+  text-align: left;
+  color: var(--ink-soft);
+}
+
+.group-button::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+  transform: translateY(-1px);
+}
+
+.group-button:hover {
+  color: var(--ink);
+}
+
+.group-button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.group-button[aria-pressed="true"]::before {
+  background: var(--signal);
+}
+
+.group-button__number {
+  width: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-button__name {
+  flex: 1;
+}
+
+.group-button__count {
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: var(--rule);
+}
+
+.item-link:hover {
+  color: var(--navy);
+}
+
+.item-link::after {
+  content: "\2192";
+  margin-left: auto;
+  color: var(--navy);
+  opacity: 0;
+}
+
+.item-link:hover::after {
+  opacity: 1;
+}
+
+/* A group label, like "Inflammatory Bowel Disease". Not a link: its sub-topics are. */
+.item-label {
+  padding: 0.6rem 0 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Sub-topics: indented under their group with a thin guide line. */
+.item-link--topic {
+  margin-left: var(--topic-line-offset);
+  padding-left: var(--topic-text-gap);
+  border-left: var(--rule);
+  font-size: 0.9375rem;
+}
+
+/* A to Z: every condition, grouped by letter, in three columns */
+.az {
+  columns: 3;
+  column-gap: 2rem;
+  padding: 0.35rem 1.5rem 1.25rem;
+}
+
+.az__group {
+  break-inside: avoid;
+}
+
+.az__group .item-link:last-child {
+  border-bottom: 0;
+}
+
+/* In A to Z, the body system sits on a small second line under the name. */
+.az .item-link {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.az__where {
+  flex-basis: 100%;
+  order: 3;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.az .item-link::after {
+  order: 2;
+}
+
+/* Peach dot = page moved to the new layout */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Rows: resources and clinical references ---------- */
+
+.rows {
+  border-top: var(--rule-strong);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 14rem 1fr 7rem;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: var(--rule);
+}
+
+.row__name {
+  font-weight: 600;
+}
+
+a.row .row__name::after {
+  content: " \2197";
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+a.row:hover .row__name {
+  color: var(--navy);
+}
+
+.row__about {
+  color: var(--ink-soft);
+}
+
+.row__tag {
+  text-align: right;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.row--simple {
+  grid-template-columns: 1fr;
+}
+
+.row--todo .row__about {
+  font-style: italic;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.button:hover {
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.button--primary {
+  background: var(--navy);
+  color: var(--on-navy);
+  box-shadow: none;
+}
+
+.button--primary:hover {
+  background: #14307f;
+  box-shadow: none;
+}
+
+/* ---------- Student guide viewer ---------- */
+
+.viewer {
+  border-top: var(--rule-strong);
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
+.viewer__bar small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.viewer__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.viewer iframe {
+  display: block;
+  width: 100%;
+  height: 36rem;
+  border: var(--rule);
+  background: #fff;
+}
+
+.viewer__empty {
+  display: grid;
+  place-items: center;
+  height: 18rem;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Practice questions, one at a time ---------- */
+
+.quiz {
+  max-width: 40rem;
+  border-top: var(--rule-strong);
+  padding-top: 0.8rem;
+}
+
+.quiz__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz__question {
+  margin: 1rem 0 1.25rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  margin-top: 0.4rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  text-align: left;
+}
+
+.choice:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.choice__key {
+  flex: none;
+  width: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.choice.is-correct {
+  background: var(--navy);
+  color: var(--on-navy);
+  box-shadow: none;
+}
+
+.choice.is-correct .choice__key {
+  color: var(--on-navy);
+}
+
+.choice.is-wrong .choice__key {
+  color: var(--signal);
+}
+
+.choice.is-wrong .choice__text {
+  text-decoration: line-through;
+  text-decoration-color: var(--signal);
+  color: var(--ink-soft);
+}
+
+.quiz__why {
+  margin-top: 1rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--signal);
+  font-size: 0.9375rem;
+}
+
+.quiz__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.quiz__note {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Filters (clinical resources) ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.chips .tag {
+  margin-right: 0.3rem;
+}
+
+.chip {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.chip:hover {
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+/* ---------- Notices ---------- */
+
+.notice {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.notice a,
+.empty a {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.empty {
+  padding: 1rem 0;
+  border-top: var(--rule-strong);
+  color: var(--ink-soft);
+}
+
+.back {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+/* ---------- About ---------- */
+
+.about {
+  max-width: 40rem;
+}
+
+.about__block {
+  padding: 0.9rem 0 1.25rem;
+  border-top: var(--rule-strong);
+}
+
+.about__block .tag {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.about a {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.people li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: var(--rule);
+}
+
+.people li:last-child {
+  border-bottom: 0;
+}
+
+.people li span:last-child {
+  color: var(--ink-soft);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .browser {
+    grid-template-columns: 1fr;
+  }
+
+  .browser__groups {
+    border-right: 0;
+    border-bottom: var(--rule);
+  }
+
+  .browser__items {
+    grid-template-columns: 1fr;
+    padding: 0.35rem 1.25rem 0;
+  }
+
+  /* On phones the two columns stack, so only the very last row drops its line. */
+  .browser__column:first-child .item-link:last-child {
+    border-bottom: var(--rule);
+  }
+
+  .az {
+    columns: 1;
+    padding: 0.35rem 1.25rem 1rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+  }
+
+  .row__about {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .viewer iframe {
+    height: 26rem;
+  }
+}
